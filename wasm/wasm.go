@@ -37,10 +37,16 @@ var droid string
 var container string
 
 const signatureDetails string = "WASM Embedded Defaults"
-const signatureFileVersion string = "v120"
-const containerFileVersion string = "2024-07-15"
+const signatureFileVersion string = "v125"
+const containerFileVersion string = "2026-10-27"
 
 var sf *siegfried.Siegfried
+
+type extension struct {
+	extData   []byte
+	fname     string
+	container bool
+}
 
 func opts(args []js.Value) (output, checksum.HashTyp, bool) {
 	var out output
@@ -243,32 +249,63 @@ func sfWrapper() js.Func {
 	})
 }
 
-func makeSig(extension []byte, fname string) (*siegfried.Siegfried, error) {
-	opts := []config.Option{}
-	if fname != "" {
-		opts = append(opts,
-			config.SetDetails(
-				fmt.Sprintf("%s; %s; Container: %s; Extension: %s",
-					signatureDetails,
-					signatureFileVersion,
-					containerFileVersion,
-					fname,
-				),
-			),
-		)
-	} else {
-		opts = append(opts,
-			config.SetDetails(
-				fmt.Sprintf("%s; %s; Container: %s",
-					signatureDetails,
-					signatureFileVersion,
-					containerFileVersion,
-				),
-			),
-		)
+func makeFname(userExts []extension) string {
+	if len(userExts) < 1 {
+		return ""
 	}
+	fname := ""
+	for _, val := range userExts {
+		if fname == "" {
+			fname = val.fname
+			continue
+		}
+		fname = fmt.Sprintf("%s; %s", fname, val.fname)
+	}
+	return fname
+}
 
-	id, err := pronom.NewFromByteArray([]byte(container), []byte(droid), extension, opts...)
+// guardSigs checks our inputs to ensure they are signature files.
+// This allows us to provide the user with more feedback than if
+// they just throw any old objects at this utility.
+func guardSigs(userExts []extension) []extension {
+	if userExts == nil || len(userExts) == 0 {
+		return nil
+	}
+	validExts := []extension{}
+	for idx, val := range userExts {
+		if val.extData == nil && val.fname == "" {
+			// empty struct.
+			continue
+		}
+		checkSig := false
+		if bytes.Contains(val.extData, []byte("<ContainerSignatureMapping")) {
+			userExts[idx].container = true
+			checkSig = true
+		}
+		if bytes.Contains(val.extData, []byte("<FFSignatureFile")) {
+			checkSig = true
+		}
+		if !checkSig {
+			log.Printf("not a signature file, unable to load: %s", val.fname)
+			continue
+		}
+		log.Printf("extension signature file: %s size: %d", val.fname, len(val.extData))
+		validExts = append(validExts, val)
+	}
+	return validExts
+}
+
+func newSF(
+	container []byte,
+	droid []byte,
+	exts []pronom.Exts,
+	opts []config.Option,
+) (*siegfried.Siegfried, error) {
+	if exts == nil {
+		// guard against a nil pointer in SF.
+		exts = make([]pronom.Exts, 1)
+	}
+	id, err := pronom.NewFromByteArray([]byte(container), []byte(droid), exts, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -278,6 +315,45 @@ func makeSig(extension []byte, fname string) (*siegfried.Siegfried, error) {
 		return nil, err
 	}
 	return s, nil
+}
+
+func makeSig(userExts []extension) (*siegfried.Siegfried, error) {
+	validExts := guardSigs(userExts)
+	opts := []config.Option{}
+	if validExts == nil || len(validExts) == 0 {
+		log.Println("no valid extension provided, loading roy defaults")
+		opts = append(opts,
+			config.SetDetails(
+				fmt.Sprintf("%s; %s; Container: %s",
+					signatureDetails,
+					signatureFileVersion,
+					containerFileVersion,
+				),
+			),
+		)
+		return newSF([]byte(container), []byte(droid), nil, opts)
+	}
+	opts = append(opts,
+		config.SetDetails(
+			fmt.Sprintf("%s; %s; Container: %s; Extension: %s",
+				signatureDetails,
+				signatureFileVersion,
+				containerFileVersion,
+				makeFname(userExts),
+			),
+		),
+	)
+	// Combine userExts into a new slice for processing by Roy.
+	exts := []pronom.Exts{}
+	for _, ext := range userExts {
+		newExt := pronom.Exts{}
+		newExt.ExtData = ext.extData
+		if ext.container {
+			newExt.Container = true
+		}
+		exts = append(exts, newExt)
+	}
+	return newSF([]byte(container), []byte(droid), exts, opts)
 }
 
 func royWrapper() js.Func {
@@ -295,32 +371,41 @@ func royWrapper() js.Func {
 			reject := x[1]
 			go func() {
 				out := &bytes.Buffer{}
-				out.Write([]byte("Successfully loaded new signature file")) // written to the resolve function...
+				out.Write([]byte("successfully loaded new signature file")) // written to the resolve function...
 				var err error
-
-				fsh := args[0]
-				kind := fsh.Get("kind").String()
-
+				// Even pluralized, use the first arg as a canary.
+				fshx := args[0]
+				kind := fshx.Get("kind").String()
 				if kind != "file" {
 					panic("must provide a file to extend Siegfried's signatures")
 				}
-
-				path := []string{}
-				name := filepath.Join(append(path, fsh.Get("name").String())...)
-				log.Println("signature file:", name)
-
-				r := newReader()
-				promise := fsh.Call("getFile")
-				val, err := await(promise)
-				if err != nil {
-					panic("unable to read signature file to extend Siegfried's signatures")
+				exts := []extension{}
+				for _, val := range args {
+					if val.Type() == js.TypeString || val.Type() == js.TypeUndefined {
+						// else... we have an object, which we assume to be a file.
+						// this assumption might be challenged...
+						continue
+					}
+					// NB. focus on loading data below. An additional
+					// validation check is done in makeSigs. This could
+					// be done here prior.
+					path := []string{}
+					name := filepath.Join(append(path, val.Get("name").String())...)
+					log.Println("loading file:", name)
+					r := newReader()
+					promise := val.Call("getFile")
+					val, err := await(promise)
+					if err != nil {
+						panic("unable to read file to extend Siegfried's signatures")
+					}
+					r.reset(val)
+					extensionData, _ := r.Slice(0, int(r.sz))
+					ext := new(extension)
+					ext.extData = extensionData
+					ext.fname = name
+					exts = append(exts, *ext)
 				}
-
-				r.reset(val)
-				log.Println("extension signature file size:", len(r.buf))
-				extension, _ := r.Slice(0, int(r.sz))
-
-				sf, err = makeSig(extension, name)
+				sf, err = makeSig(exts)
 				if err != nil {
 					reject.Invoke(err.Error())
 				} else {
@@ -336,7 +421,8 @@ func royWrapper() js.Func {
 }
 
 func main() {
-	sf, _ = makeSig([]byte{}, "")
+	var initExt []extension
+	sf, _ = makeSig(initExt)
 	js.Global().Set("identify", sfWrapper())
 	js.Global().Set("sigload", royWrapper())
 	<-make(chan bool)
