@@ -12,6 +12,8 @@
       "date",
       "relativity",
       "offset",
+      "offsetLowerBound",
+      "offsetUpperBound",
       "sig"
     ]
   },
@@ -300710,6 +300712,16 @@
           "value": "1024",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
         },
+        "offsetLowerBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "0"
+        },
+        "offsetUpperBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "2048"
+        },
         "puid": {
           "type": "literal",
           "value": "fmt/276"
@@ -300860,6 +300872,16 @@
           "value": "1024",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
         },
+        "offsetLowerBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "0"
+        },
+        "offsetUpperBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "2048"
+        },
         "puid": {
           "type": "literal",
           "value": "fmt/20"
@@ -300909,6 +300931,16 @@
           "type": "literal",
           "value": "1024",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
+        },
+        "offsetLowerBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "0"
+        },
+        "offsetUpperBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "2048"
         },
         "puid": {
           "type": "literal",
@@ -301060,6 +301092,16 @@
           "value": "1024",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
         },
+        "offsetLowerBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "0"
+        },
+        "offsetUpperBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "2048"
+        },
         "puid": {
           "type": "literal",
           "value": "fmt/18"
@@ -301109,6 +301151,16 @@
           "type": "literal",
           "value": "1024",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
+        },
+        "offsetLowerBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "0"
+        },
+        "offsetUpperBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "2048"
         },
         "puid": {
           "type": "literal",
@@ -301209,6 +301261,16 @@
           "type": "literal",
           "value": "1024",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
+        },
+        "offsetLowerBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "0"
+        },
+        "offsetUpperBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "2048"
         },
         "puid": {
           "type": "literal",
@@ -301360,6 +301422,16 @@
           "value": "1024",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
         },
+        "offsetLowerBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "0"
+        },
+        "offsetUpperBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "2048"
+        },
         "puid": {
           "type": "literal",
           "value": "fmt/15"
@@ -301409,6 +301481,16 @@
           "type": "literal",
           "value": "1024",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
+        },
+        "offsetLowerBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "0"
+        },
+        "offsetUpperBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "2048"
         },
         "puid": {
           "type": "literal",
@@ -302471,6 +302553,16 @@
           "value": "72",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
         },
+        "offsetLowerBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "0"
+        },
+        "offsetUpperBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "144"
+        },
         "puid": {
           "type": "literal",
           "value": "fmt/354"
@@ -303186,6 +303278,16 @@
           "type": "literal",
           "value": "2",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
+        },
+        "offsetLowerBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "0"
+        },
+        "offsetUpperBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "4"
         },
         "puid": {
           "type": "literal",
@@ -329686,6 +329788,16 @@
           "type": "literal",
           "value": "1024",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
+        },
+        "offsetLowerBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "0"
+        },
+        "offsetUpperBound": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "2048"
         },
         "puid": {
           "type": "literal",
