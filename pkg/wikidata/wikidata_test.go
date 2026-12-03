@@ -10,7 +10,44 @@ import (
 	"testing"
 
 	"github.com/richardlehane/siegfried/pkg/config"
+	"github.com/richardlehane/siegfried/pkg/pronom"
+	"github.com/ross-spencer/wikiprov/pkg/spargo"
 )
+
+func TestWikidataOffsetBounds(t *testing.T) {
+	for _, test := range []struct {
+		name, relativity, amount, lower, upper string
+		min, max                               int
+	}{
+		{"exact", relativeBOF, "2", "", "", 2, 2},
+		{"absent", relativeBOF, "", "", "", 0, 0},
+		{"negative exact", relativeEOF, "-1", "", "", 0, -1},
+		{"EOF range", relativeEOF, "2", "0", "4", 0, 4},
+		{"BOF range", relativeBOF, "3.5", "2", "5", 2, 5},
+		{"incomplete", relativeEOF, "2", "0", "", 2, 2},
+		{"invalid", relativeBOF, "2", "0", "1.5", 2, 2},
+		{"reversed", relativeBOF, "2", "3", "1", 2, 2},
+		{"negative", relativeBOF, "2", "-1", "3", 2, 2},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			sequence := newByteSequence(map[string]spargo.Item{
+				signatureField:     {Value: "5349474E4154555245", Type: "literal"},
+				encodingField:      {Value: "http://www.wikidata.org/entity/Q82828", Type: "uri"},
+				relativityField:    {Value: test.relativity, Type: "uri"},
+				offsetField:        {Value: test.amount, Type: "literal"},
+				"offsetLowerBound": {Value: test.lower, Type: "literal"},
+				"offsetUpperBound": {Value: test.upper, Type: "literal"},
+			})
+			frames, err := pronom.FormatPRONOM("test", processForPronom([]ByteSequence{sequence}))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(frames) != 1 || frames[0].Min != test.min || frames[0].Max != test.max {
+				t.Errorf("frames = %v, want one with offsets [%d, %d]", frames, test.min, test.max)
+			}
+		})
+	}
+}
 
 type idTestsStruct struct {
 	uri string

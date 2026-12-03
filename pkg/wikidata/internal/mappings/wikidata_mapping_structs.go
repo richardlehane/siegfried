@@ -49,7 +49,8 @@ type Signature struct {
 // a signature is made up of 1..* sequences. Usually up to three.
 type ByteSequence struct {
 	Signature  string // Signature byte sequence.
-	Offset     int    // Offset used by the signature.
+	Offset     int    // Exact or minimum offset from the file boundary.
+	MaxOffset  int    `json:",omitempty"` // Inclusive maximum from the same boundary, when a range is present.
 	Encoding   int    // Signature encoding, e.g. Hexadecimal, ASCII, PRONOM.
 	Relativity string // Position relative to beginning or end of file, or elsewhere.
 }

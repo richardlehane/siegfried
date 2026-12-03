@@ -60,11 +60,18 @@ func newByteSequence(wikidataItem map[string]spargo.Item) ByteSequence {
 	handleLinting(uri, lint)
 	tmpSequence.Relativity = relativity
 
-	// Add offset to sequence.
-	offset, lint := validateAndReturnOffset(
-		wikidataItem[offsetField].Value, wikidataItem[offsetField].Type)
-	handleLinting(uri, lint)
-	tmpSequence.Offset = offset
+	// Prefer the byte bounds of a quantity when both are usable.
+	lower := wikidataItem[lowerOffsetField]
+	upper := wikidataItem[upperOffsetField]
+	min, minLint := validateAndReturnOffset(lower.Value, lower.Type)
+	max, maxLint := validateAndReturnOffset(upper.Value, upper.Type)
+	if lower.Value != "" && upper.Value != "" && minLint == nle && maxLint == nle && min >= 0 && max >= min {
+		tmpSequence.Offset, tmpSequence.MaxOffset = min, max
+	} else {
+		offset := wikidataItem[offsetField]
+		tmpSequence.Offset, lint = validateAndReturnOffset(offset.Value, offset.Type)
+		handleLinting(uri, lint)
+	}
 
 	// Add encoding to sequence.
 	encoding, lint := validateAndReturnEncoding(
