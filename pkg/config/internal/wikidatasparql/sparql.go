@@ -44,7 +44,8 @@ var wikidataLang = "en"
 // and signatures from the Wikidata query service.
 const sparql = `
 # Return all file format records from Wikidata.
-SELECT DISTINCT ?uri ?uriLabel ?puid ?extension ?mimetype ?encoding ?referenceLabel ?date ?relativity ?offset ?offsetLowerBound ?offsetUpperBound ?sig WHERE {
+SELECT DISTINCT ?uri ?uriLabel ?puid ?extension ?mimetype ?encoding
+?referenceLabel ?date ?relativity ?minOffset ?maxOffset ?sig WHERE {
   { ?uri (wdt:P31/(wdt:P279*)) wd:Q235557. }
   UNION
   { ?uri (wdt:P31/(wdt:P279*)) wd:Q26085352. }
