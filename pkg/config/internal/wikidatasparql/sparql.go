@@ -45,7 +45,7 @@ var wikidataLang = "en"
 const sparql = `
 # Return all file format records from Wikidata.
 SELECT DISTINCT ?uri ?uriLabel ?puid ?extension ?mimetype ?encoding
-?referenceLabel ?date ?relativity ?minOffset ?maxOffset ?sig WHERE {
+?referenceLabel ?date ?relativity ?offset ?minOffset ?maxOffset ?sig WHERE {
   { ?uri (wdt:P31/(wdt:P279*)) wd:Q235557. }
   UNION
   { ?uri (wdt:P31/(wdt:P279*)) wd:Q26085352. }
@@ -65,8 +65,8 @@ SELECT DISTINCT ?uri ?uriLabel ?puid ?extension ?mimetype ?encoding
         ?object pqv:P4153 ?offsetValue.
         ?offsetValue wikibase:quantityAmount ?offset;
           wikibase:quantityUnit wd:Q8799;
-          wikibase:quantityLowerBound ?offsetLowerBound;
-          wikibase:quantityUpperBound ?offsetUpperBound.
+          wikibase:quantityLowerBound ?minOffset;
+          wikibase:quantityUpperBound ?maxOffset.
       }
     }
     OPTIONAL {

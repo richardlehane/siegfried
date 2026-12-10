@@ -14,10 +14,18 @@ import (
 	"github.com/ross-spencer/wikiprov/pkg/spargo"
 )
 
+// TestWikidataOffsetBounds ensures a PRONOM formatted frame is
+// returned with the correct offsets created in this package.
+// All tests return a single frame, from which we want to check
+// the offsets are set correctly according to the given rules.
+//
+// NB. Wikidata does not yet support "Variable" / pronomVariable so
+// we provide tests for the default behavior until it is
+// implemented, i.e. there is data in Wikidata requiring it.
 func TestWikidataOffsetBounds(t *testing.T) {
 	for _, test := range []struct {
-		name, relativity, amount, lower, upper string
-		min, max                               int
+		name, relativity, offset, minOff, maxOff string
+		minOffset, maxOffset                     int
 	}{
 		{"exact", relativeBOF, "2", "", "", 2, 2},
 		{"absent", relativeBOF, "", "", "", 0, 0},
@@ -28,22 +36,24 @@ func TestWikidataOffsetBounds(t *testing.T) {
 		{"invalid", relativeBOF, "2", "0", "1.5", 2, 2},
 		{"reversed", relativeBOF, "2", "3", "1", 2, 2},
 		{"negative", relativeBOF, "2", "-1", "3", 2, 2},
+		{"blank rel min", "", "10", "10", "-1", 10, 10},
+		{"blank rel min max", "", "", "2", "200", 2, 200},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			sequence := newByteSequence(map[string]spargo.Item{
-				signatureField:     {Value: "5349474E4154555245", Type: "literal"},
-				encodingField:      {Value: "http://www.wikidata.org/entity/Q82828", Type: "uri"},
-				relativityField:    {Value: test.relativity, Type: "uri"},
-				offsetField:        {Value: test.amount, Type: "literal"},
-				"offsetLowerBound": {Value: test.lower, Type: "literal"},
-				"offsetUpperBound": {Value: test.upper, Type: "literal"},
+				signatureField:  {Value: "5349474E4154555245", Type: "literal"},
+				encodingField:   {Value: "http://www.wikidata.org/entity/Q82828", Type: "uri"},
+				relativityField: {Value: test.relativity, Type: "uri"},
+				offsetField:     {Value: test.offset, Type: "literal"},
+				minOffsetField:  {Value: test.minOff, Type: "literal"},
+				maxOffsetField:  {Value: test.maxOff, Type: "literal"},
 			})
 			frames, err := pronom.FormatPRONOM("test", processForPronom([]ByteSequence{sequence}))
 			if err != nil {
 				t.Fatal(err)
 			}
-			if len(frames) != 1 || frames[0].Min != test.min || frames[0].Max != test.max {
-				t.Errorf("frames = %v, want one with offsets [%d, %d]", frames, test.min, test.max)
+			if len(frames) != 1 || frames[0].Min != test.minOffset || frames[0].Max != test.maxOffset {
+				t.Errorf("frames = %v, want one with offsets [%d, %d]", frames, test.minOffset, test.maxOffset)
 			}
 		})
 	}

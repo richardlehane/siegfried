@@ -61,11 +61,11 @@ func newByteSequence(wikidataItem map[string]spargo.Item) ByteSequence {
 	tmpSequence.Relativity = relativity
 
 	// Prefer the byte bounds of a quantity when both are usable.
-	lower := wikidataItem[lowerOffsetField]
-	upper := wikidataItem[upperOffsetField]
-	min, minLint := validateAndReturnOffset(lower.Value, lower.Type)
-	max, maxLint := validateAndReturnOffset(upper.Value, upper.Type)
-	if lower.Value != "" && upper.Value != "" && minLint == nle && maxLint == nle && min >= 0 && max >= min {
+	minPair := wikidataItem[minOffsetField]
+	maxPair := wikidataItem[maxOffsetField]
+	min, minLint := validateAndReturnOffset(minPair.Value, minPair.Type)
+	max, maxLint := validateAndReturnOffset(maxPair.Value, maxPair.Type)
+	if minPair.Value != "" && maxPair.Value != "" && minLint == nle && maxLint == nle && min >= 0 && max >= min {
 		tmpSequence.Offset, tmpSequence.MaxOffset = min, max
 	} else {
 		offset := wikidataItem[offsetField]
