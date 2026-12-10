@@ -29,7 +29,11 @@ func TestWikidataOffsetBounds(t *testing.T) {
 	}{
 		{"exact", relativeBOF, "2", "", "", 2, 2},
 		{"absent", relativeBOF, "", "", "", 0, 0},
-		{"negative exact", relativeEOF, "-1", "", "", 0, -1},
+		{"negative exact", relativeEOF, "-1", "", "", 0, 0},
+		{"negative min bof", relativeBOF, "", "-1", "", 0, 0},
+		{"negative max bof", relativeBOF, "", "", "-1", 0, 0},
+		{"negative min eof", relativeEOF, "", "-1", "", 0, 0},
+		{"negative max eof", relativeEOF, "", "", "-1", 0, 0},
 		{"EOF range", relativeEOF, "2", "0", "4", 0, 4},
 		{"BOF range", relativeBOF, "3.5", "2", "5", 2, 5},
 		{"incomplete", relativeEOF, "2", "0", "", 2, 2},

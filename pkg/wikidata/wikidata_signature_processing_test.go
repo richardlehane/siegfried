@@ -13,7 +13,7 @@ func TestValidateAndReturnOffset(t *testing.T) {
 		{"simple", "2", "", 2, nle},
 		{"bnode", "2", "bnode", 0, offWDE03},
 		{"invalid", "invalidInteger", "", 0, offWDE02},
-		{"negative", "-1", "", -1, nle},
+		{"negative", "-1", "", 0, offWDE04},
 		{"empty", "", "", 0, nle},
 	} {
 		t.Run(test.name, func(t *testing.T) {
