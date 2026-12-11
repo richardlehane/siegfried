@@ -64,6 +64,8 @@ const (
 	mimeField        = "mimetype"
 	signatureField   = "sig"
 	offsetField      = "offset"
+	minOffsetField   = "minOffset"
+	maxOffsetField   = "maxOffset"
 	encodingField    = "encoding"
 	relativityField  = "relativity"
 	dateField        = "date"

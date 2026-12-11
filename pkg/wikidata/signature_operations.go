@@ -93,6 +93,10 @@ func processForPronom(bs byteSequences) []pronomSequence {
 		}
 		ps.Hex = b.Signature
 		ps.Offset = strconv.Itoa(b.Offset)
+		if b.MaxOffset > 0 && b.MaxOffset > b.Offset {
+			// PRONOM report offsets express the maximum relative to the minimum.
+			ps.MaxOffset = strconv.Itoa(b.MaxOffset - b.Offset)
+		}
 		pronomSlice = append(pronomSlice, ps)
 	}
 	return pronomSlice

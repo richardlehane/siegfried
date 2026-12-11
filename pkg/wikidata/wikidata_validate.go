@@ -117,6 +117,7 @@ const (
 	offWDE01 // offWDE01 encodes ErrNoOffset
 	offWDE02 // offWDE02 encodes ErrCannotParseOffset
 	offWDE03 // offWDE03 encodes ErrBlankNodeOffset
+	offWDE04 // offWDE04 encodes ErrNegativeOffset
 
 	// Relativity based linting issues.
 	relWDE01 // relWDE01 encodes ErrEmptyStringRelativity
@@ -148,6 +149,8 @@ func lintingLookup(lint linting) string {
 		return "Linting: ERROR cannot parse offset"
 	case offWDE03:
 		return "Linting: ERROR blank node returned for offset"
+	case offWDE04:
+		return "Linting: ERROR negative offset found"
 	case relWDE01:
 		return "Linting: WARNING no relativity"
 	case relWDE02:
@@ -271,6 +274,10 @@ func validateAndReturnOffset(value string, nodeType string) (int, linting) {
 	offset, err := strconv.Atoi(value)
 	if err != nil {
 		return offset, offWDE02
+	}
+	if offset < 0 {
+		// do not allow negative offsets.
+		return 0, offWDE04
 	}
 	return offset, nle
 }
