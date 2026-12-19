@@ -12,8 +12,8 @@
       "date",
       "relativity",
       "offset",
-      "offsetLowerBound",
-      "offsetUpperBound",
+      "minOffset",
+      "maxOffset",
       "sig"
     ]
   },
@@ -300712,12 +300712,12 @@
           "value": "1024",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
         },
-        "offsetLowerBound": {
+        "minOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "0"
         },
-        "offsetUpperBound": {
+        "maxOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "2048"
@@ -300872,12 +300872,12 @@
           "value": "1024",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
         },
-        "offsetLowerBound": {
+        "minOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "0"
         },
-        "offsetUpperBound": {
+        "maxOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "2048"
@@ -300932,12 +300932,12 @@
           "value": "1024",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
         },
-        "offsetLowerBound": {
+        "minOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "0"
         },
-        "offsetUpperBound": {
+        "maxOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "2048"
@@ -301092,12 +301092,12 @@
           "value": "1024",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
         },
-        "offsetLowerBound": {
+        "minOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "0"
         },
-        "offsetUpperBound": {
+        "maxOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "2048"
@@ -301152,12 +301152,12 @@
           "value": "1024",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
         },
-        "offsetLowerBound": {
+        "minOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "0"
         },
-        "offsetUpperBound": {
+        "maxOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "2048"
@@ -301262,12 +301262,12 @@
           "value": "1024",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
         },
-        "offsetLowerBound": {
+        "minOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "0"
         },
-        "offsetUpperBound": {
+        "maxOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "2048"
@@ -301422,12 +301422,12 @@
           "value": "1024",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
         },
-        "offsetLowerBound": {
+        "minOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "0"
         },
-        "offsetUpperBound": {
+        "maxOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "2048"
@@ -301482,12 +301482,12 @@
           "value": "1024",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
         },
-        "offsetLowerBound": {
+        "minOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "0"
         },
-        "offsetUpperBound": {
+        "maxOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "2048"
@@ -302553,12 +302553,12 @@
           "value": "72",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
         },
-        "offsetLowerBound": {
+        "minOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "0"
         },
-        "offsetUpperBound": {
+        "maxOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "144"
@@ -303279,12 +303279,12 @@
           "value": "2",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
         },
-        "offsetLowerBound": {
+        "minOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "0"
         },
-        "offsetUpperBound": {
+        "maxOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "4"
@@ -329789,12 +329789,12 @@
           "value": "1024",
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal"
         },
-        "offsetLowerBound": {
+        "minOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "0"
         },
-        "offsetUpperBound": {
+        "maxOffset": {
           "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
           "type": "literal",
           "value": "2048"
